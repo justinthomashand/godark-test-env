@@ -1,0 +1,43 @@
+@import "../styles/tokens.css";
+@import "reactflow/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* React Flow style overrides */
+.react-flow__renderer {
+  background: var(--black);
+}
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+.react-flow__attribution {
+  display: none;
+}
+
+html, body {
+  background: var(--black);
+  color: var(--bone-50);
+  font-family: var(--font-body);
+  min-width: 1280px;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes survival-pulse {
+  0%, 100% {
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(58, 154, 58, 0.6));
+  }
+  50% {
+    stroke-opacity: 0.7;
+    filter: drop-shadow(0 0 8px rgba(58, 154, 58, 0.9));
+  }
+}
+
+.edge-survival {
+  animation: survival-pulse 2.4s ease-in-out infinite;
+}

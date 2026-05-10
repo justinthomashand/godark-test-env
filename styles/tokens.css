@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Surfaces (black scale) */
+  --black: #030303;
+  --ink-950: #0a0a0a;
+  --ink-900: #111111;
+  --ink-850: #161616;
+  --ink-800: #1c1c1c;
+  --ink-700: #262626;
+  --ink-600: #333333;
+
+  /* Foregrounds (bone scale) */
+  --bone-50: #f5f5f5;
+  --bone-100: #e8e8e8;
+  --bone-200: #c8c8c9;
+  --bone-300: #9a9a9a;
+  --bone-400: #6b6b6b;
+  --bone-500: #4a4a4a;
+
+  /* Accent (blood) */
+  --blood-300: #ff1a33;
+  --blood-400: #e6001a;
+  --blood-500: #cc0014;
+  --blood-600: #a30010;
+  --blood-700: #80000c;
+  --blood-800: #5c0008;
+  --blood-900: #3d0005;
+
+  /* Borders & overlays */
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --glow-blood: rgba(204, 0, 20, 0.45);
+  --glow-blood-sm: rgba(204, 0, 20, 0.35);
+
+  /* Stage colors */
+  --stage-prologue: #3a3a3e;
+  --stage-prologue-bg: #2a2a2e;
+  --stage-setup: #4a5a7a;
+  --stage-setup-bg: #2c3a52;
+  --stage-setup-fg: #b6c5dd;
+  --stage-glimpse: #c8a050;
+  --stage-glimpse-bg: #4a3a18;
+  --stage-glimpse-fg: #f0c878;
+  --stage-committed: #c43838;
+  --stage-pursuit: #8a2828;
+  --stage-pursuit-bg: #6a1818;
+  --stage-survived: #3a9a3a;
+  --stage-survived-bg: #245a24;
+  --stage-survived-fg: #cbeccb;
+
+  /* Path / edge colors */
+  --path-survival: #3a9a3a;
+  --path-death: #cc0014;
+  --path-converges: #6b6b6b;
+  --survived-glow: rgba(58, 154, 58, 0.6);
+
+  /* Intensity badge */
+  --intensity-1-bg: #4a4a4a;
+  --intensity-2-bg: #b9a766;
+  --intensity-3-bg: #e08d3c;
+  --intensity-4-bg: #d44a2a;
+  --intensity-5-bg: #c43838;
+
+  /* Typography */
+  --font-display: 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 44px;
+  --text-4xl: 60px;
+  --text-5xl: 84px;
+  --text-6xl: 120px;
+
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --w-extra: 800;
+  --w-black: 900;
+
+  /* Spacing (4-px grid) */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+
+  /* Radii */
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 12px;
+  --radius-4: 16px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.7);
+  --shadow-glow-blood: 0 0 18px rgba(204, 0, 20, 0.45);
+  --shadow-glow-blood-sm: 0 0 10px rgba(204, 0, 20, 0.35);
+}
