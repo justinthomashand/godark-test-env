@@ -185,51 +185,49 @@ function computeChainGraph(
       card.stage === "Committed" || card.stage === "Pursuit";
 
     if (isDeathFloorOpen) {
-      // Off-path tiles route to died fates → render as death dots
-      const uniqueDestinations = Array.from(
-        new Set(offPath.map((c) => c.next_card_id))
-      );
-      uniqueDestinations.forEach((destId, idx) => {
-        const dest = cardById.get(destId);
-        if (!dest) return;
-        if (dest.fate_outcome === "died") {
-          const side = idx % 2 === 0 ? -1 : 1; // alternate above/below
-          const dotId = `dot-${card.card_id}-${destId}`;
-          nodes.push({
-            id: dotId,
-            type: "deathDot",
-            position: { x: x + PITCH * 0.5, y: SPINE_Y + side * FAN_Y },
-            data: { fate_id: destId },
-            targetPosition: Position.Left,
-          });
-          edges.push({
-            id: `death-${card.card_id}-${destId}`,
-            source: card.card_id,
-            target: dotId,
-            type: "death",
-          });
-        }
+      // Off-path tiles route to died fates → render EACH tile as its own death dot.
+      // No deduplication by destination — every wrong tile is a distinct path.
+      offPath.forEach((choice, idx) => {
+        const dest = cardById.get(choice.next_card_id);
+        if (!dest || dest.fate_outcome !== "died") return;
+        const side = idx % 2 === 0 ? -1 : 1; // alternate above/below
+        const dotId = `dot-${card.card_id}-t${choice.tile_index}`;
+        const xOffset = idx % 2 === 0 ? -20 : 20;
+        nodes.push({
+          id: dotId,
+          type: "deathDot",
+          position: {
+            x: x + PITCH * 0.5 + xOffset,
+            y: SPINE_Y + side * FAN_Y,
+          },
+          data: { fate_id: choice.next_card_id },
+          targetPosition: Position.Left,
+        });
+        edges.push({
+          id: `death-${card.card_id}-t${choice.tile_index}`,
+          source: card.card_id,
+          target: dotId,
+          type: "death",
+        });
       });
     } else if (
       card.stage === "Setup" ||
       card.stage === "Glimpse" ||
       card.stage === "Prologue"
     ) {
-      // Off-path tiles converge back to the same next_card → dashed loops above and below
-      // We create one stub node per side and a dashed edge to the next chain card.
-      // For visual cleanliness we instead just draw two slightly offset dashed
-      // self-curves from this card to the next chain card.
+      // Off-path tiles converge back to the same next_card → render TWO distinct
+      // dashed loops (one above the spine, one below) per off-path tile.
+      // This makes it visually clear that each card has 2 wrong tiles, even if
+      // they harmlessly route back.
       if (i < chain.length - 1) {
-        // Two distinct dashed converges-back edges (per HANDOFF)
-        edges.push({
-          id: `converges-${card.card_id}-up`,
-          source: card.card_id,
-          target: chain[i + 1].card_id,
-          type: "converges",
+        offPath.forEach((choice, idx) => {
+          edges.push({
+            id: `converges-${card.card_id}-t${choice.tile_index}`,
+            source: card.card_id,
+            target: choice.next_card_id,
+            type: "converges",
+          });
         });
-        // Note: react-flow draws two edges between the same source/target
-        // collinearly; this looks like a single loop in default routing.
-        // Acceptable for v1; visual refinement can come later.
       }
     }
   });
